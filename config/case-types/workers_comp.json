@@ -1,0 +1,11 @@
+{
+  "label": "Workplace injury (workers' compensation)",
+  "questions": [
+    { "id": "injury_date", "text": "What was the date of the injury?" },
+    { "id": "employer", "text": "Who is your employer?" },
+    { "id": "how_it_happened", "text": "How did the injury happen at work?" },
+    { "id": "injuries", "text": "What are your injuries?" },
+    { "id": "medical_treatment", "text": "Have you received any medical treatment?" },
+    { "id": "claim_filed", "text": "Has a workers' compensation claim been filed?" }
+  ]
+}

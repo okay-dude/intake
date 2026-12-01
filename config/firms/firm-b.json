@@ -1,0 +1,15 @@
+{
+  "name": "Firm B",
+  "description": "a car accident and dog bite law firm",
+  "greeting": "Thanks for calling Firm B.",
+  "case_types": ["car_accident", "dog_bite"],
+  "common_questions": [
+    { "id": "full_name", "text": "Can I get your first and last name?" },
+    { "id": "phone", "text": "What's a good callback number?" },
+    { "id": "email", "text": "What is your email address?" },
+    { "id": "what_happened", "text": "Briefly, what happened?" },
+    { "id": "referral_source", "text": "How did you hear about us?" }
+  ],
+  "closing": "Thanks. One of our case managers will reach out soon. Goodbye.",
+  "notes": "If the caller is already a client, take a message for their case manager."
+}

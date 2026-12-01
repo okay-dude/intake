@@ -1,0 +1,11 @@
+{
+  "label": "Slip and fall",
+  "questions": [
+    { "id": "incident_date", "text": "What was the date of the fall?" },
+    { "id": "incident_location", "text": "Where did you fall? Please give the name of the business or property." },
+    { "id": "cause", "text": "What caused you to fall?" },
+    { "id": "injuries", "text": "Were you injured, and if so, what are your injuries?" },
+    { "id": "medical_treatment", "text": "Have you received any medical treatment?" },
+    { "id": "incident_report", "text": "Was an incident report made at the property?" }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Firm A",
+  "description": "a personal injury law firm",
+  "greeting": "Thank you for calling Firm A. I can help get some information about your case.",
+  "case_types": ["car_accident", "slip_and_fall", "dog_bite"],
+  "common_questions": [
+    { "id": "full_name", "text": "What is your full name?" },
+    { "id": "phone", "text": "What is the best phone number to reach you?" },
+    { "id": "what_happened", "text": "Can you tell me what happened?" }
+  ],
+  "closing": "Thank you. Someone from our office will call you back within one business day. Goodbye.",
+  "notes": "We do not take workers' compensation cases."
+}

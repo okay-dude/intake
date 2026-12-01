@@ -1,0 +1,11 @@
+{
+  "label": "Dog bite",
+  "questions": [
+    { "id": "incident_date", "text": "What was the date of the bite?" },
+    { "id": "incident_location", "text": "Where did it happen?" },
+    { "id": "dog_owner", "text": "Do you know who owns the dog?" },
+    { "id": "injuries", "text": "What injuries did you have from the bite?" },
+    { "id": "medical_treatment", "text": "Have you received any medical treatment?" },
+    { "id": "animal_control", "text": "Was the bite reported to animal control?" }
+  ]
+}

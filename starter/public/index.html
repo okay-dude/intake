@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Intake call</title>
+    <style>
+      :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+      body { max-width: 760px; margin: 32px auto; padding: 0 16px; }
+      button, select { font-size: 16px; padding: 8px 18px; margin-right: 8px; }
+      header { display: flex; align-items: baseline; justify-content: space-between; }
+      header a { color: #2563eb; text-decoration: none; }
+      #transcript { border: 1px solid #8884; border-radius: 6px; padding: 8px 12px; height: 300px; overflow-y: auto; margin: 16px 0; }
+      #transcript p { margin: 6px 0; }
+      #transcript .agent { color: #2563eb; }
+      #notes { font-size: 13px; padding-left: 18px; }
+      #notes .error { color: #dc2626; }
+      #notes .report { color: #059669; }
+    </style>
+  </head>
+  <body>
+    <header><h1>Intake call</h1><a href="/sim">Call simulator →</a></header>
+    <p>Calls your agent through the starter. Use headphones so the agent doesn't hear itself.</p>
+    <select id="firm" aria-label="Firm"></select>
+    <button id="call">Call</button>
+    <button id="hangup" disabled>Hang up</button>
+    <div id="transcript"></div>
+    <ul id="notes"></ul>
+    <script type="module" src="/call.js"></script>
+  </body>
+</html>

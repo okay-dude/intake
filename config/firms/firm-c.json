@@ -1,0 +1,13 @@
+{
+  "name": "Firm C",
+  "description": "a workers' compensation and premises liability law firm",
+  "greeting": "Hello, you've reached Firm C.",
+  "case_types": ["workers_comp", "slip_and_fall"],
+  "common_questions": [
+    { "id": "full_name", "text": "What is your name?" },
+    { "id": "phone", "text": "What number can we call you back at?" },
+    { "id": "what_happened", "text": "What happened?" }
+  ],
+  "closing": "Thank you for calling. An attorney will review your information and call you back. Goodbye.",
+  "notes": "We only handle workplace injuries and injuries on someone else's property."
+}

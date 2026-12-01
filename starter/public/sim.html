@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Call simulator</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f7f7f8;
+        --panel: #ffffff;
+        --text: #1d1d1f;
+        --muted: #6b6b73;
+        --border: #e3e3e8;
+        --accent: #2563eb;
+        --agent-bg: #eef3ff;
+        --caller-bg: #f1f1f3;
+        --ok: #15803d;
+        --warn: #b45309;
+        --bad: #b91c1c;
+        font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #141416;
+          --panel: #1c1c1f;
+          --text: #ececf0;
+          --muted: #9a9aa3;
+          --border: #2e2e33;
+          --accent: #6b9bff;
+          --agent-bg: #1d2740;
+          --caller-bg: #26262b;
+          --ok: #4ade80;
+          --warn: #fbbf24;
+          --bad: #f87171;
+        }
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--bg); color: var(--text); font-size: 14px; }
+      header { display: flex; align-items: baseline; gap: 16px; padding: 16px 24px; border-bottom: 1px solid var(--border); background: var(--panel); }
+      header h1 { font-size: 18px; margin: 0; }
+      header a { color: var(--accent); text-decoration: none; margin-left: auto; white-space: nowrap; }
+      @media (max-width: 700px) { header .hint { display: none; } }
+      main { display: grid; grid-template-columns: 320px 300px 1fr; gap: 16px; padding: 16px 24px; align-items: start; }
+      @media (max-width: 1100px) { main { grid-template-columns: 1fr; } }
+      section { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+      h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: 0 0 12px; }
+      label.field { display: block; margin-bottom: 12px; color: var(--muted); }
+      label.field select, label.field input { display: block; width: 100%; margin-top: 4px; padding: 6px 8px; font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 6px; }
+      .personas { border: 1px solid var(--border); border-radius: 6px; margin-bottom: 12px; max-height: 320px; overflow-y: auto; }
+      .persona { border-bottom: 1px solid var(--border); padding: 8px 10px; }
+      .persona:last-child { border-bottom: none; }
+      .persona label { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; }
+      .persona details { margin: 6px 0 0 24px; color: var(--muted); }
+      .persona details summary { cursor: pointer; font-size: 12px; }
+      .persona pre { white-space: pre-wrap; font: 12px/1.45 ui-monospace, Menlo, monospace; margin: 6px 0 0; }
+      .row { display: flex; gap: 12px; }
+      .row > * { flex: 1; }
+      .check { display: flex; gap: 8px; align-items: center; margin-bottom: 14px; }
+      button { font: inherit; padding: 8px 16px; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent); color: white; cursor: pointer; width: 100%; }
+      button:disabled { opacity: 0.5; cursor: default; }
+      .hint { color: var(--muted); font-size: 12px; margin-top: 8px; }
+      .error { color: var(--bad); }
+      .runs { display: flex; flex-direction: column; gap: 6px; }
+      .run { text-align: left; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; width: 100%; }
+      .run.selected { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+      .run .title { font-weight: 600; }
+      .run .meta { color: var(--muted); font-size: 12px; margin-top: 2px; }
+      .pill { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 999px; border: 1px solid currentColor; margin-right: 6px; }
+      .pill.running, .pill.queued { color: var(--muted); }
+      .pill.agent_ended, .pill.caller_hung_up { color: var(--ok); }
+      .pill.turn_cap { color: var(--warn); }
+      .pill.simulator_error { color: var(--bad); }
+      .empty { color: var(--muted); }
+      .summary { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 12px; color: var(--muted); }
+      .summary b { color: var(--text); font-weight: 600; }
+      .warnings { color: var(--warn); margin: 0 0 12px; padding-left: 18px; }
+      .transcript { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+      .line { max-width: 85%; padding: 8px 12px; border-radius: 10px; line-height: 1.45; }
+      .line.agent { background: var(--agent-bg); align-self: flex-start; }
+      .line.user { background: var(--caller-bg); align-self: flex-end; }
+      .line .who { font-size: 11px; color: var(--muted); margin-bottom: 2px; }
+      .line .said { font-size: 12px; color: var(--muted); margin-top: 4px; font-style: italic; }
+      table { width: 100%; border-collapse: collapse; }
+      th, td { text-align: left; vertical-align: top; padding: 6px 8px; border-bottom: 1px solid var(--border); }
+      th { color: var(--muted); font-weight: 600; font-size: 12px; }
+      th:first-child { width: 26%; }
+      th:nth-child(2) { width: 37%; }
+      pre.json { white-space: pre-wrap; font: 12px/1.45 ui-monospace, Menlo, monospace; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 10px; margin: 0; }
+      .file { color: var(--muted); font-size: 12px; margin-top: 12px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Call simulator</h1>
+      <span class="hint">A model plays the caller; your agent answers through the same path as a live call.</span>
+      <a href="/">Live call →</a>
+    </header>
+    <main>
+      <section>
+        <h2>Setup</h2>
+        <label class="field">Firm<select id="firm"></select></label>
+        <div class="field-label hint" style="margin: 0 0 4px">Personas</div>
+        <div class="personas" id="personas"></div>
+        <div class="row">
+          <label class="field">Calls per persona<input id="reps" type="number" min="1" max="10" value="1" /></label>
+          <label class="field">Max caller turns<input id="maxTurns" type="number" min="2" max="60" value="30" /></label>
+        </div>
+        <label class="check"><input id="noise" type="checkbox" checked /> Add speech-to-text mistakes</label>
+        <button id="run">Run</button>
+        <div class="hint" id="runHint"></div>
+      </section>
+      <section>
+        <h2>Calls</h2>
+        <div class="runs" id="runs"><div class="empty">No simulated calls yet.</div></div>
+      </section>
+      <section>
+        <h2>Call</h2>
+        <div id="detail"><div class="empty">Pick a call to see its transcript and answers.</div></div>
+      </section>
+    </main>
+    <script type="module" src="/sim.js"></script>
+  </body>
+</html>

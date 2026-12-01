@@ -1,0 +1,15 @@
+{
+  "name": "voice-intake-starter",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "check": "node starter/check.mjs",
+    "start": "node starter/server.mjs"
+  },
+  "dependencies": {
+    "ws": "8.22.1"
+  }
+}

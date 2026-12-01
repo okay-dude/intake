@@ -1,0 +1,8 @@
+{
+  "label": "Other",
+  "questions": [
+    { "id": "incident_date", "text": "When did this happen?" },
+    { "id": "injuries", "text": "Were you injured, and if so, what are your injuries?" },
+    { "id": "medical_treatment", "text": "Have you received any medical treatment?" }
+  ]
+}

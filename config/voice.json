@@ -1,0 +1,10 @@
+{
+  "voice_id": "minimax-Tamsin",
+  "voice_speed": 1.4,
+  "responsiveness": 1,
+  "interruption_sensitivity": 1,
+  "enable_backchannel": true,
+  "backchannel_frequency": 0.8,
+  "reminder_trigger_ms": 5000,
+  "reminder_max_count": 3
+}

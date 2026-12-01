@@ -1,0 +1,12 @@
+{
+  "label": "Car accident",
+  "questions": [
+    { "id": "accident_date", "text": "What was the date of the accident?" },
+    { "id": "accident_location", "text": "Where did the accident happen?" },
+    { "id": "caller_role", "text": "Were you the driver, a passenger, or a pedestrian?" },
+    { "id": "injuries", "text": "Were you injured, and if so, what are your injuries?" },
+    { "id": "medical_treatment", "text": "Have you received any medical treatment?" },
+    { "id": "police_report", "text": "Was a police report filed?" },
+    { "id": "other_insurance", "text": "Do you know the other driver's insurance company?" }
+  ]
+}
